@@ -30,7 +30,7 @@ const puppeteer = require("puppeteer");
 
             const value = el.value || el.textContent;
 
-            if (value && value.startsWith("P1_")) {
+            if (typeof value === "string" && value.length > 20 && value.includes(".")) {
                 window.logToken(value);
             }
         });
